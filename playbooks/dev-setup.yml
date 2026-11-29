@@ -1,6 +1,7 @@
 #!/usr/bin/env ansible-playbook
 ---
 # Development tooling: PlatformIO, esptool, JBang, JDK, Hugo, Jekyll and build tools. udev rules are in udev-setup.yml.
+# ccache is the object cache of the firmware builds (scripts/ccache.py of nachtgespenst puts it before the compilers).
 # Used for e.g. https://github.com/nicenemo/nachtgespenst, which is not cloned here.
 - name: Install Development Tooling
   hosts: systems
@@ -19,6 +20,7 @@
           - platformio-core-udev
           - cmake
           - ninja
+          - ccache
           - unzip
           - jdk-openjdk
           - v4l-utils

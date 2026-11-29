@@ -3,6 +3,13 @@
 All notable changes to the kos playbooks. The project has no tagged releases, so entries are grouped by day and follow
 the commits. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 2026-11-29
+
+### Branches
+
+* `nachtgespenst`: `dev-setup.yml` installs `ccache` (and `dev-teardown.yml` removes it): the object cache for the firmware builds of the
+  Nachtgespenst repository, which makes the full rebuild after an edit of `platformio.ini` cheap (its `scripts/ccache.py`).
+
 ## 2026-11-26
 
 ### Branches
