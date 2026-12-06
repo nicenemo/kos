@@ -3,6 +3,15 @@
 All notable changes to the kos playbooks. The project has no tagged releases, so entries are grouped by day and follow
 the commits. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 2026-12-06
+
+### Fixed
+
+* `nachtgespenst`: `udev-setup.yml` creates the group `ngboard` and adds the target user to it, and `udev-teardown.yml` removes both.
+  `70-nachtgespenst-hidraw.rules` (since 2026-11-29) and `72-nachtgespenst-input.rules` name that group, but the playbook never
+  created it, so udev could not assign it and the hidraw and input nodes of the board stayed closed to anyone but the user at the
+  seat. The Java demo app of the Nachtgespenst repository could not connect to the CoreS3 on kos.
+
 ## 2026-11-29
 
 ### Branches

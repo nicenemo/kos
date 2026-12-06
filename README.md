@@ -28,7 +28,7 @@ do not apply to this hardware (Elasticsearch, Kibana, gaming, Nvidia, local AI) 
 | `flatpak-setup.yml`, `chrome-setup.yml` | Flatpak + Flathub, Google Chrome |
 | `desktop-setup.yml` | Vivaldi, Proton Mail, Moonlight |
 | `docker-setup.yml` | Docker + compose, `/opt/compose` |
-| `udev-setup.yml` | udev rules and `uucp` for ESP32 serial adapters and the Nachtgespenst hidraw device |
+| `udev-setup.yml` | udev rules, `uucp` and `ngboard` for ESP32 serial adapters and the Nachtgespenst hidraw device |
 | `bluez-setup.yml` | short LE connection intervals in `/etc/bluetooth/main.conf` for Bluetooth HID (restarts `bluetooth`) |
 | `dev-setup.yml` | development tooling: PlatformIO, esptool, JBang, JDK, Hugo, Jekyll, CMake/Ninja |
 | `hid-bpf-setup.yml` | the root side of the HID-BPF loader of the Nachtgespenst pad: BPF tools, a udev rule that starts the loader when the board appears, a systemd unit with only the capabilities it needs (inert until `loader.jar` is installed) |

@@ -4,6 +4,9 @@
   hosts: systems
   become: true
 
+  vars:
+    nachtgespenst_input_group: ngboard
+
   tasks:
     - name: Remove the udev rule files
       ansible.builtin.file:
@@ -21,6 +24,18 @@
       register: gpasswd_result
       changed_when: gpasswd_result.rc == 0
       failed_when: false
+
+    - name: Remove target user from the group of the board's nodes
+      ansible.builtin.command:
+        cmd: "gpasswd -d {{ target_user }} {{ nachtgespenst_input_group }}"
+      register: gpasswd_input_result
+      changed_when: gpasswd_input_result.rc == 0
+      failed_when: false
+
+    - name: Remove the group of the board's nodes
+      ansible.builtin.group:
+        name: "{{ nachtgespenst_input_group }}"
+        state: absent
 
   handlers:
     - name: Reload udev
