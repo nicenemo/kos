@@ -8,11 +8,11 @@ if ! command -v trufflehog >/dev/null 2>&1; then
     exit 1
 fi
 
-# No self-update (it fails on a root-owned install and is reported as a finding). Some packages ship a wrapper that
-# already passes --no-update, and trufflehog rejects a repeated flag, so only add it when it is accepted.
-update_flag=()
-if trufflehog --no-update --version >/dev/null 2>&1; then
-    update_flag=(--no-update)
+# No self-update (it fails on a root-owned install and is reported as a finding). Some packages ship a wrapper script
+# that already passes --no-update, and trufflehog rejects a repeated flag (-I: never match inside a binary).
+update_flag=(--no-update)
+if grep -qI -- '--no-update' "$(command -v trufflehog)"; then
+    update_flag=()
 fi
 
 # Scan only what the remote does not have yet; on the first push scan everything.
