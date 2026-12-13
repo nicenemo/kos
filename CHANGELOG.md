@@ -3,6 +3,13 @@
 All notable changes to the kos playbooks. The project has no tagged releases, so entries are grouped by day and follow
 the commits. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 2026-12-13
+
+### Fixed
+
+* The pre-push hook leaves out `--no-update` when `trufflehog` is a wrapper script, as packaged, that already passes it;
+  the repeated flag blocked every push.
+
 ## 2026-11-25
 
 ### Fixed
