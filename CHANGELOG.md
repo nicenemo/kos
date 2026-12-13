@@ -11,6 +11,8 @@ the commits. The format loosely follows [Keep a Changelog](https://keepachangelo
   `qmk_firmware` and the keymap repository `nicenemo/franken-planck` (with `gh`) and set `user.qmk_home` and
   `user.overlay_dir`; registered in `setup.yml` and `teardown.yml` ([ADR
   0017](./adr/0017-qmk-firmware-for-the-planck-keymaps.md), [wiki/qmk.md](./wiki/qmk.md)).
+* `nachtgespenst`: the pre-push hook only adds `--no-update` to `trufflehog` when the installed one accepts it; the
+  packaged wrapper already passes it, and the repeated flag blocked every push.
 
 ## 2026-11-29
 
