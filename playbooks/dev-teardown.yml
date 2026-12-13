@@ -19,6 +19,7 @@
         name:
           - platformio-core
           - platformio-core-udev
+          - ccache
           - esptool
           - hugo
           - jekyll

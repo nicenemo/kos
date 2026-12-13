@@ -16,6 +16,33 @@ the commits. The format loosely follows [Keep a Changelog](https://keepachangelo
 * The pre-push hook leaves out `--no-update` when `trufflehog` is a wrapper script, as packaged, that already passes it;
   the repeated flag blocked every push.
 
+## 2026-12-06
+
+### Fixed
+
+* `udev-setup.yml` creates the group `ngboard` and adds the target user to it, and `udev-teardown.yml` removes both.
+  `70-nachtgespenst-hidraw.rules` (since 2026-11-29) and `72-nachtgespenst-input.rules` name that group, but the
+  playbook never created it, so udev could not assign it and the hidraw and input nodes of the board stayed closed to
+  anyone but the user at the seat. The Java demo app of the Nachtgespenst repository could not connect to the CoreS3 on
+  kos.
+
+## 2026-11-29
+
+### Added
+
+* `dev-setup.yml` installs `ccache` (and `dev-teardown.yml` removes it): the object cache for the firmware builds of the
+  Nachtgespenst repository, which makes the full rebuild after an edit of `platformio.ini` cheap (its
+  `scripts/ccache.py`).
+
+## 2026-11-26
+
+### Added
+
+* `udev-setup.yml` and `udev-teardown.yml` install and remove `72-nachtgespenst-input.rules`, which opens the
+  `/dev/input/eventN` nodes of the Nachtgespenst pad to the logged-in user (`uaccess`, matched on the HID device like
+  the hidraw rule), so that `SerialTest` can grab the keyboard of the board. The trigger of the playbook now includes
+  the `input` subsystem.
+
 ## 2026-11-25
 
 ### Fixed
