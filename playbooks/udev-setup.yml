@@ -7,6 +7,9 @@
 
   vars:
     project_root: "{{ playbook_dir | dirname }}"
+    # The group of 70-nachtgespenst-hidraw.rules and 72-nachtgespenst-input.rules (mode 0660).
+    # Without it udev cannot assign the group.
+    nachtgespenst_input_group: ngboard
     udev_rules:
       # Serial adapters (CP210x, CH9102, CH340) and Espressif native USB, group uucp
       - src: 99-kos-esp32-serial.rules
@@ -25,6 +28,18 @@
         groups: uucp
         append: true
 
+    - name: Create the group of the board's hidraw and input nodes
+      ansible.builtin.group:
+        name: "{{ nachtgespenst_input_group }}"
+        system: true
+
+    - name: Add target user to that group (a new login is needed)
+      ansible.builtin.user:
+        name: "{{ target_user }}"
+        groups: "{{ nachtgespenst_input_group }}"
+        append: true
+      notify: Say that a new login is needed
+
     - name: Install the udev rule files
       ansible.builtin.copy:
         src: "{{ project_root }}/files/{{ item.src }}"
@@ -38,6 +53,12 @@
       notify: Reload udev
 
   handlers:
+    - name: Say that a new login is needed
+      ansible.builtin.debug:
+        msg: >-
+          {{ target_user }} was added to {{ nachtgespenst_input_group }}: log out and in again (and start the Java
+          demo app and Claude Code again) before /dev/hidraw* and /dev/input/event* of the board can be opened.
+
     - name: Reload udev
       ansible.builtin.command: udevadm control --reload-rules
       changed_when: true
