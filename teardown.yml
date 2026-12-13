@@ -6,6 +6,9 @@
 - name: Import jdtls Teardown
   ansible.builtin.import_playbook: playbooks/jdtls-teardown.yml
 
+- name: Import QMK Firmware Teardown
+  ansible.builtin.import_playbook: playbooks/qmk-teardown.yml
+
 - name: Import Development Tooling Teardown
   ansible.builtin.import_playbook: playbooks/dev-teardown.yml
 

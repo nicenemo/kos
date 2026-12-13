@@ -3,12 +3,22 @@
 All notable changes to the kos playbooks. The project has no tagged releases, so entries are grouped by day and follow
 the commits. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 2026-12-13
+
+### Branches
+
+* `nachtgespenst`: `qmk-setup.yml` and `qmk-teardown.yml` install the QMK CLI, toolchains and `dfu-util`, clone
+  `qmk_firmware` and the keymap repository `nicenemo/franken-planck` (with `gh`) and set `user.qmk_home` and
+  `user.overlay_dir`; registered in `setup.yml` and `teardown.yml` ([ADR
+  0017](./adr/0017-qmk-firmware-for-the-planck-keymaps.md), [wiki/qmk.md](./wiki/qmk.md)).
+
 ## 2026-11-29
 
 ### Branches
 
-* `nachtgespenst`: `dev-setup.yml` installs `ccache` (and `dev-teardown.yml` removes it): the object cache for the firmware builds of the
-  Nachtgespenst repository, which makes the full rebuild after an edit of `platformio.ini` cheap (its `scripts/ccache.py`).
+* `nachtgespenst`: `dev-setup.yml` installs `ccache` (and `dev-teardown.yml` removes it): the object cache for the
+  firmware builds of the Nachtgespenst repository, which makes the full rebuild after an edit of `platformio.ini` cheap
+  (its `scripts/ccache.py`).
 
 ## 2026-11-26
 

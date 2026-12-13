@@ -45,6 +45,10 @@ all:
     battery_stop_threshold: 80
     jbang_install_dir: /opt/jbang
     jdtls_version: 1.63.0
+    # QMK: the firmware tree and the repository with the keymaps (Configurator exports) built from it (ADR 0017)
+    qmk_home: "/home/{{ target_user }}/qmk_firmware"
+    qmk_userspace_repo: nicenemo/franken-planck
+    qmk_userspace_dir: "/home/{{ target_user }}/Projects/keyboards/franken-planck"
 
   children:
     systems:
