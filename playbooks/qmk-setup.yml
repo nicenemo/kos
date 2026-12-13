@@ -1,0 +1,90 @@
+#!/usr/bin/env ansible-playbook
+---
+# QMK firmware: the qmk CLI, the toolchains, a qmk_firmware checkout and the keymap repository nicenemo/franken-planck,
+# cloned with the gh client and used as QMK userspace. Build e.g. with
+#   qmk compile -kb planck/rev6_drop -km macropad_angela
+# See wiki/qmk.md and ADR 0017.
+- name: Install QMK Firmware Tooling
+  hosts: systems
+  become: true
+
+  tasks:
+    # -------------------------------------------------------------------------
+    # 1. System packages (the Planck rev6 is an STM32F303 board: arm-none-eabi toolchain and dfu-util)
+    # -------------------------------------------------------------------------
+    - name: Install qmk, its toolchains, the flasher and the gh client
+      community.general.pacman:
+        name:
+          - qmk
+          - qmk-udev
+          - arm-none-eabi-gcc
+          - arm-none-eabi-newlib
+          - avr-gcc
+          - avr-libc
+          - dfu-util
+          - git
+          - github-cli
+        state: present
+
+    # -------------------------------------------------------------------------
+    # 2. qmk_firmware checkout (official repository, shallow, submodules; not updated on later runs)
+    # -------------------------------------------------------------------------
+    - name: Clone qmk_firmware with its submodules
+      ansible.builtin.git:
+        repo: https://github.com/qmk/qmk_firmware.git
+        dest: "{{ qmk_home }}"
+        version: master
+        depth: 1
+        recursive: true
+        update: false
+      become: true
+      become_user: "{{ target_user }}"
+
+    # -------------------------------------------------------------------------
+    # 3. Keymap repository, cloned with gh (needs `gh auth login` of the user)
+    # -------------------------------------------------------------------------
+    - name: Create the parent directory of the keymap repository
+      ansible.builtin.file:
+        path: "{{ qmk_userspace_dir | dirname }}"
+        state: directory
+        owner: "{{ target_user }}"
+        group: "{{ target_user }}"
+        mode: '0755'
+
+    - name: Clone the keymap repository with gh
+      ansible.builtin.command:
+        cmd: "gh repo clone {{ qmk_userspace_repo }} {{ qmk_userspace_dir }}"
+        creates: "{{ qmk_userspace_dir }}/.git"
+      become: true
+      become_user: "{{ target_user }}"
+
+    # -------------------------------------------------------------------------
+    # 4. qmk configuration of the user
+    # -------------------------------------------------------------------------
+    - name: Read the qmk configuration
+      ansible.builtin.command: qmk config -ro user.qmk_home
+      become: true
+      become_user: "{{ target_user }}"
+      register: qmk_config
+      changed_when: false
+
+    - name: Read the qmk userspace setting
+      ansible.builtin.command: qmk config -ro user.overlay_dir
+      become: true
+      become_user: "{{ target_user }}"
+      register: qmk_overlay
+      changed_when: false
+
+    - name: Point qmk at the firmware tree
+      ansible.builtin.command: "qmk config user.qmk_home={{ qmk_home }}"
+      become: true
+      become_user: "{{ target_user }}"
+      when: ('user.qmk_home=' ~ qmk_home) not in qmk_config.stdout
+      changed_when: true
+
+    - name: Use the keymap repository as QMK userspace
+      ansible.builtin.command: "qmk config user.overlay_dir={{ qmk_userspace_dir }}"
+      become: true
+      become_user: "{{ target_user }}"
+      when: ('user.overlay_dir=' ~ qmk_userspace_dir) not in qmk_overlay.stdout
+      changed_when: true

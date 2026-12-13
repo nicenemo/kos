@@ -32,6 +32,7 @@ do not apply to this hardware (Elasticsearch, Kibana, gaming, Nvidia, local AI) 
 | `bluez-setup.yml` | short LE connection intervals in `/etc/bluetooth/main.conf` for Bluetooth HID (restarts `bluetooth`) |
 | `dev-setup.yml` | development tooling: PlatformIO, esptool, JBang, JDK, Hugo, Jekyll, CMake/Ninja |
 | `hid-bpf-setup.yml` | the root side of the HID-BPF loader of the Nachtgespenst pad: BPF tools, a udev rule that starts the loader when the board appears, a systemd unit with only the capabilities it needs (inert until `loader.jar` is installed) |
+| `qmk-setup.yml` | QMK CLI and toolchains, a `qmk_firmware` checkout and the Planck keymap repository `franken-planck` (cloned with `gh`), see [wiki/qmk.md](./wiki/qmk.md) |
 | `jdtls-setup.yml` | jdtls (Eclipse JDT language server) as a locally built pacman package: `jdtls-download`, `-package`, `-distribute`, `-install`, `-remove-package` |
 
 Every `*-setup.yml` has a `*-teardown.yml`. `setup.yml` and `teardown.yml` import them in order and reverse order.
@@ -58,7 +59,8 @@ Step by step: [wiki/first-run.md](./wiki/first-run.md).
 ## Configuration
 
 All settings are in `inventory.yml`: `common_packages`, `kernel_packages`, `boot_default_entry`,
-`desktop_packages`, `battery_start_threshold` / `battery_stop_threshold`, `jbang_install_dir`, `jdtls_version`.
+`desktop_packages`, `battery_start_threshold` / `battery_stop_threshold`, `jbang_install_dir`, `jdtls_version`,
+`qmk_home`, `qmk_userspace_repo`, `qmk_userspace_dir`.
 Static files are in `files/` (kernel parameters in `kos-tuning.conf`, i915 options, iGPU environment, sysctl, udev rules
 for ESP32 boards and the Nachtgespenst hidraw device).
 
@@ -107,3 +109,4 @@ repositories (kos, mikmakmuk, multiberry, samos). The repository is public and l
   * [0014 Linters in the pre-commit hook](./adr/0014-linters-in-the-pre-commit-hook.md)
   * [0015 BlueZ LE connection parameters](./adr/0015-bluez-le-connection-parameters.md)
   * [0016 The HID-BPF loader as a system service started by udev](./adr/0016-hid-bpf-loader-as-udev-started-system-service.md)
+  * [0017 QMK firmware for the Planck keymaps](./adr/0017-qmk-firmware-for-the-planck-keymaps.md)

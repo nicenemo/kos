@@ -5,6 +5,12 @@ the commits. The format loosely follows [Keep a Changelog](https://keepachangelo
 
 ## 2026-12-13
 
+### Added
+
+* `qmk-setup.yml` and `qmk-teardown.yml`: the QMK CLI, toolchains and `dfu-util`, a `qmk_firmware` checkout and the
+  keymap repository `nicenemo/franken-planck` (cloned with `gh`) as QMK userspace; registered in `setup.yml` and
+  `teardown.yml` ([ADR 0017](./adr/0017-qmk-firmware-for-the-planck-keymaps.md), [wiki/qmk.md](./wiki/qmk.md)).
+
 ### Fixed
 
 * The pre-push hook leaves out `--no-update` when `trufflehog` is a wrapper script, as packaged, that already passes it;

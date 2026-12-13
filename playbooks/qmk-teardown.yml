@@ -1,0 +1,29 @@
+#!/usr/bin/env ansible-playbook
+---
+# Removes the QMK tooling. The keymap repository (qmk_userspace_dir) is the user's work and stays.
+- name: Remove QMK Firmware Tooling
+  hosts: systems
+  become: true
+
+  tasks:
+    - name: Remove the qmk_firmware checkout
+      ansible.builtin.file:
+        path: "{{ qmk_home }}"
+        state: absent
+
+    - name: Remove the qmk configuration of the user
+      ansible.builtin.file:
+        path: "/home/{{ target_user }}/.config/qmk"
+        state: absent
+
+    - name: Remove qmk and its toolchains
+      community.general.pacman:
+        name:
+          - qmk
+          - qmk-udev
+          - arm-none-eabi-gcc
+          - arm-none-eabi-newlib
+          - avr-gcc
+          - avr-libc
+          - dfu-util
+        state: absent
